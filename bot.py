@@ -18,10 +18,11 @@ from aiogram.types import (
 )
 from aiogram.exceptions import TelegramBadRequest
 
-from config import BOT_TOKEN
+load_dotenv()
+BOT_TOKEN = os.getenv("BOT_TOKEN")
 
 if not BOT_TOKEN:
-    raise RuntimeError("BOT_TOKEN не найден в .env")
+    raise RuntimeError("BOT_TOKEN не найден в переменных окружения")
 
 VERSION = "0.7.0 FINAL"
 
